@@ -4,8 +4,11 @@
 
 **Deploy on Railway:** [Baserow template](https://railway.com/deploy/baserow-or-just-updated-airtable-alterna?referralCode=Z1xivh&utm_medium=integration&utm_source=template&utm_campaign=generic)
 
-Wrapper over [Baserow](https://baserow.io)'s all-in-one image for Railway, pinned by digest to
-2.3.3.
+Wrapper over [Baserow](https://baserow.io)'s all-in-one image for Railway, rolling inside the
+Baserow 3 line. Upstream publishes no `3` tag, so CI resolves the newest stable `3.x.y` on Docker
+Hub every Monday (and on every push), builds with it as `BASEROW_TAG`, and pushes
+`ghcr.io/bon5co/baserow-railway:3` and `:latest`, never an exact version. A new major (4) is not
+followed automatically; that needs a read of its upgrade notes.
 
 Upstream sets `is_staff=not User.objects.exists()` when creating a user, and `Settings.
 allow_new_signups` defaults to `True` with no environment variable to change it — it is a database

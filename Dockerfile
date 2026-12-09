@@ -1,8 +1,20 @@
-# Wrapper over Baserow's all-in-one image, pinned by digest (2.3.3).
+# syntax=docker/dockerfile:1
+# Wrapper over Baserow's all-in-one image, rolling inside the Baserow 3 line.
+# Upstream publishes no `3` tag (only exact `3.0.0`-style tags and `latest`), so the scheduled
+# build in .github/workflows/publish.yml resolves the newest stable 3.x.y on Docker Hub every
+# week (and on every push), passes it as BASEROW_TAG, and pushes ghcr.io/bon5co/baserow-railway:3.
+# The default below is the line, not a tag that exists: build through CI, or pass the arg.
 # Adds: admin seeded and public sign-up disabled before the public port opens,
 # Caddy bound to Railway's injected $PORT, and X-Forwarded-Proto trusted so the
 # links Baserow generates are https.
-FROM baserow/baserow:2.3.3@sha256:41adb3493379403946a493f30873f743bb65b19b5f387d630ec75f41e25d5b5b
+ARG BASEROW_TAG=3
+
+# upstream: baserow/baserow
+FROM baserow/baserow:${BASEROW_TAG}
+
+ARG BASEROW_TAG
+LABEL org.opencontainers.image.source="https://github.com/bon5co/baserow-railway" \
+      io.bon5co.baserow.upstream-tag="${BASEROW_TAG}"
 
 COPY railway-entrypoint.sh /railway-entrypoint.sh
 COPY seed_admin.py /baserow/railway_seed_admin.py
